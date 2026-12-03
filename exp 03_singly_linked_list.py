@@ -1,5 +1,91 @@
 # Practical 3: Singly Linked List Operations
 
+Aim: To develop a Python program to create, traverse, insert, and delete nodes in a singly linked list.
+    
+Theory
+    
+A Singly Linked List is a linear data structure in which elements are stored in nodes. Each node contains two parts:
+1. Data: Stores the value of the node.
+2. Next: Stores the address/reference of the next node.
+The first node is called the Head, and the last node points to None.
+
+Basic operations of a singly linked list:
+
+1. Insertion: Adding a new node to the linked list.
+2. Deletion: Removing an existing node from the linked list.
+3. Traversal: Visiting and displaying each node.
+4. Creation: Creating nodes and connecting them using links.
+    
+Algorithm
+    
+1. Insert at Beginning
+1. Start.
+2. Create a new node NEW.
+3. Store VALUE in the new node.
+4. Set NEW.next = HEAD.
+5. Set HEAD = NEW.
+6. Stop.
+
+2. Insert at End
+1. Start.
+2. Create a new node NEW.
+3. Store VALUE in the new node.
+4. Set NEW.next = None.
+5. If HEAD == None, set HEAD = NEW and go to Step 9.
+6. Set TEMP = HEAD.
+7. Repeat while TEMP.next != None, move TEMP to the next node.
+8. Set TEMP.next = NEW.
+9. Stop.
+
+3. Insert at Position
+1. Start.
+2. Create a new node NEW.
+3. Store VALUE in the new node.
+4. If pos == 1, set NEW.next = HEAD and HEAD = NEW.
+5. Otherwise, set TEMP = HEAD.
+6. Traverse to the node at position (pos - 1).
+7. Set NEW.next = TEMP.next.
+8. Set TEMP.next = NEW.
+9. Stop.
+
+4. Delete from Beginning
+1. Start.
+2. If HEAD == None, display "List is empty".
+3. Otherwise, set TEMP = HEAD.
+4. Set HEAD = HEAD.next.
+5. Remove the reference to the deleted node.
+6. Stop.
+5. Delete from End
+
+1. Start.
+2. If HEAD == None, display "List is empty".
+3. If HEAD.next == None, set HEAD = None and stop.
+4. Set TEMP = HEAD.
+5. Repeat while TEMP.next.next != None, move TEMP to the next node.
+6. Set TEMP.next = None.
+7. Stop.
+6. Delete at Position
+
+1. Start.
+2. If HEAD == None, display "List is empty".
+3. If pos == 1, set HEAD = HEAD.next and stop.
+4. Set TEMP = HEAD.
+5. Traverse until the node at position (pos - 1) is reached.
+6. Set TEMP.next = TEMP.next.next.
+7. Stop.
+
+7. Traverse Linked List
+1. Start.
+2. If HEAD == None, display "List is empty".
+3. Otherwise, set TEMP = HEAD.
+4. Repeat while TEMP != None.
+5. Display TEMP.data.
+6. Move TEMP to the next node.
+7. Stop when TEMP == None.
+
+    
+
+
 class Node:
     def __init__(self, data):
         self.data = data
